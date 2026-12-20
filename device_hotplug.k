@@ -1,7 +1,7 @@
 namespace device_hotplug;
 
 import std;
-import .internal.core;
+import .internal.device_hotplug_core;
 
 struct HotplugQueue {
     cap:      i64    = 4,
@@ -30,7 +30,7 @@ fn push_event(q: HotplugQueue&, kind: i64, dev_id: i64) -> bool {
     if (kind != 1 && kind != 2) || dev_id < 0 || dev_id >= 8 || q.len >= q.cap { return false; }
     q.ev_kind[q.tail] = kind;
     q.ev_dev[q.tail] = dev_id;
-    q.tail = core::step_idx(q.tail, q.cap);
+    q.tail = device_hotplug_core::step_idx(q.tail, q.cap);
     q.len += 1;
     return true;
 }
@@ -42,7 +42,7 @@ fn next_device(q: HotplugQueue&) -> HotplugEvent {
     let idx = q.head;
     let kind = q.ev_kind[idx];
     let dev_id = q.ev_dev[idx];
-    q.head = core::step_idx(q.head, q.cap);
+    q.head = device_hotplug_core::step_idx(q.head, q.cap);
     q.len -= 1;
     if kind == 2 { q.slot_gen[dev_id] += 1; }
     return HotplugEvent { ok: true, rc: 0, kind: kind, dev_id: dev_id, gen_after: q.slot_gen[dev_id] };

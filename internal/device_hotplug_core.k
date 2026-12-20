@@ -1,4 +1,4 @@
-namespace core;
+namespace device_hotplug_core;
 
 import std;
 
