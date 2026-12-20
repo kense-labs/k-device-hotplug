@@ -1,6 +1,6 @@
 # k-device-hotplug
 
-K1140 · 设备插拔通知 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1140 · 设备插拔通知 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 设备热插拔通知队列，按 FIFO 消费插入/拔出事件并在拔出时递增设备槽位代次以作废旧句柄。
 
@@ -11,7 +11,7 @@ K1140 · 设备插拔通知 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import device_hotplug;`：
 
 ```sh
-k add kense-labs/k-device-hotplug --version "^0.1.0"
+k add kense-labs/k-device-hotplug --version "^0.1.1"
 k lock
 k audit
 ```
