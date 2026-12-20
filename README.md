@@ -1,9 +1,35 @@
 # k-device-hotplug
 
-**规划中 · Planned** · K1140 · P3 · [MIT](LICENSE)
+K1140 · 设备插拔通知 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的设备插拔通知库，属于「系统互操作 / 设备接口」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+设备热插拔通知队列，按 FIFO 消费插入/拔出事件并在拔出时递增设备槽位代次以作废旧句柄。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/device.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 架构与安装
 
-This is a proposed K library. No runtime or release is available yet.
+根门面 [`device_hotplug.k`](device_hotplug.k) 暴露公开类型与 API，核心实现隔离在 [`internal/`](internal/) 目录。
+
+在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import device_hotplug;`：
+
+```sh
+k add kense-labs/k-device-hotplug --version "^0.1.0"
+k lock
+k audit
+```
+
+## 本地验证与版本演进
+
+[实现](device_hotplug.k) · [端到端测试](tests/e2e.k) · [形式化验证与反例](verification/README.md) · [变更日志](CHANGELOG.md)
+
+```sh
+k task ci
+# 或分步执行：
+k install --locked --offline
+k test --locked --offline
+k verify
+k build --locked --offline
+k publish --dry-run
+```
+
+验证域：待消费插拔事件数 0..3 与事件类型（插入/拔出）共 24 组热插拔消费校验。
+
+[设计](DESIGN.md)、[接口草案](API.md)与[验收规划](ACCEPTANCE.md)保留立项约定；版本演进遵循 [SemVer 2.0.0](https://github.com/kense-labs/kense/blob/main/ecosystem/VERSIONING.md)。
